@@ -2,29 +2,28 @@
 <html>
 <body onload="getLocation()">
     
+    
     <iframe src="https://giphy.com/embed/DJpUNOAJiVp0u8VzUz/video" width="480" height="269" style="" frameBorder="0" class="giphy-embed" allowFullScreen></iframe><p><a href="https://giphy.com/clips/fridaythe13th-friday-the-13th-13-DJpUNOAJiVp0u8VzUz">via GIPHY</a></p>
+    
     
 <p id="demo"></p>
 
 <script>
-const x = document.getElementById("demo");
+var x = document.getElementById("demo");
 
 function getLocation() {
   if (navigator.geolocation) {
-    navigator.geolocation.getCurrentPosition(success, error);
+    navigator.geolocation.getCurrentPosition(showPosition);
   } else { 
     x.innerHTML = "Geolocation is not supported by this browser.";
   }
 }
 
-function success(position) {
+function showPosition(position) {
   x.innerHTML = "Latitude: " + position.coords.latitude + 
   "<br>Longitude: " + position.coords.longitude;
 }
 
-function error() {
-  alert("Sorry, no position available.");
-}
 </script>
 
 </body>
